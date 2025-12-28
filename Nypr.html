@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Surprise!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5em;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .option-btn {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .option-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .surprise {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 10px;
+        }
+        
+        /* Floating hearts animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: #e91e63;
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="animate__animated animate__bounce">Happy New Year, My Love! 🎉</h1>
+        <p class="animate__animated animate__fadeIn">Choose an option to discover your surprise:</p>
+        
+        <div class="options">
+            <button class="option-btn animate__animated animate__pulse" onclick="showSurprise(1)">Option 1: Our First Date Memory</button>
+            <button class="option-btn animate__animated animate__pulse" onclick="showSurprise(2)">Option 2: A Special Wish</button>
+            <button class="option-btn animate__animated animate__pulse" onclick="showSurprise(3)">Option 3: Future Plans</button>
+            <button class="option-btn animate__animated animate__pulse" onclick="showSurprise(4)">Option 4: Cute Confession</button>
+        </div>
+        
+        <div id="surprise" class="surprise hidden">
+            <p id="surprise-text"></p>
+            <img id="surprise-img" src="" alt="" class="animate__animated animate__zoomIn">
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function showSurprise(option) {
+            const surpriseText = document.getElementById('surprise-text');
+            const surpriseImg = document.getElementById('surprise-img');
+            const surpriseDiv = document.getElementById('surprise');
+            
+            surpriseDiv.classList.remove('hidden');
+            
+            // Customize surprises here
+            switch(option) {
+                case 1:
+                    surpriseText.textContent = "Remember our first date? It was magical! Here's a photo to remind you.";
+                    surpriseImg.src = "path/to/your/photo1.jpg"; // Replace with your image URL
+                    break;
+                case 2:
+                    surpriseText.textContent = "My wish for the new year: More adventures with you!";
+                    surpriseImg.src = "path/to/your/photo2.jpg";
+                    break;
+                case 3:
+                    surpriseText.textContent = "Let's plan a trip together. What do you say?";
+                    surpriseImg.src = "path/to/your/photo3.jpg";
+                    break;
+                case 4:
+                    surpriseText.textContent = "I love you more than words can say. You're my everything!";
+                    surpriseImg.src = "path/to/your/photo4.jpg";
+                    break;
+            }
+            
+            // Trigger confetti animation
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            
+            // Add floating hearts
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>
